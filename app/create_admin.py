@@ -1,12 +1,43 @@
+import logging
+import os
 from getpass import getpass
 
 from fastapi import HTTPException
 from pydantic import ValidationError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .database import engine, initialize_database
+from .database import begin_write, engine, initialize_database
+from .models import User
 from .routers.auth import add_user
 from .schemas import UserCreate
+
+
+logger = logging.getLogger(__name__)
+
+
+def initialize_admin() -> None:
+    password = os.environ.get("DALA_DAMI_ADMIN_PASSWORD")
+    if password is None:
+        return
+
+    try:
+        data = UserCreate(
+            username=os.environ.get("DALA_DAMI_ADMIN_USERNAME", "dala-admin"),
+            display_name="Дала Дәмі әкімшісі",
+            password=password,
+        )
+    except ValidationError:
+        logger.warning("Invalid DALA_DAMI_ADMIN_USERNAME or DALA_DAMI_ADMIN_PASSWORD; admin setup skipped.")
+        return
+
+    with Session(engine) as db:
+        begin_write(db)
+        user = db.scalar(select(User).where(User.username == data.username))
+        if user is None:
+            add_user(db, data, role="admin")
+        elif user.role != "admin":
+            logger.warning("The configured admin username belongs to a non-admin account. Choose a different username.")
 
 
 def main():

@@ -11,6 +11,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from .create_admin import initialize_admin
 from .database import ROOT, initialize_database
 from .i18n import LANGUAGE_COOKIE, LANGUAGES, client_messages, get_language, language_link, localized_catalog, t, translate
 from .images import image_url
@@ -23,6 +24,7 @@ from .security import CurrentUser, Db, OptionalUser
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     initialize_database()
+    initialize_admin()
     yield
 
 
