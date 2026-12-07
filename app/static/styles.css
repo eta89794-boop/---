@@ -265,6 +265,24 @@ dialog::backdrop { background: #15251ac0; }
 .radio-option:has(input:checked) { border-color: #82987e; background: #f6f8f2; }
 .radio-option input { margin: 0; accent-color: var(--green); }
 .radio-option strong { margin-inline-start: auto; flex: 0 0 auto; font-size: .875rem; }
+.password-field { position: relative; min-width: 0; }
+.password-field .form-field input { padding-inline-end: 46px; }
+.password-field input::-ms-reveal { display: none; }
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 41px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+}
+.password-toggle:hover { color: var(--ink); }
+.password-toggle:not(.is-visible) .eye-slash { display: none; }
 .form-field { display: grid; gap: 5px; font-size: .9375rem; font-weight: 650; }
 .form-field input { padding: 9px 11px; min-block-size: 43px; border: 1px solid #cbd4c7; border-radius: 8px; background: var(--white); font-size: 1rem; font-weight: 400; }
 .order-totals > div { padding-block: 5px; font-size: .94rem; }

@@ -426,6 +426,34 @@ async function login(data) {
   location.href = nextPage();
 }
 
+document.querySelectorAll('.form-field input[type="password"]').forEach(input => {
+  const label = input.closest("label");
+  const field = document.createElement("div");
+  field.className = "password-field";
+  label.replaceWith(field);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "password-toggle";
+  toggle.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+    <path class="eye-slash" d="M4 4L20 20"/>
+  </svg>`;
+  field.append(label, toggle);
+
+  function setVisible(visible) {
+    input.type = visible ? "text" : "password";
+    toggle.classList.toggle("is-visible", visible);
+    toggle.setAttribute("aria-label", visible ? t("Құпиясөзді жасыру") : t("Құпиясөзді көрсету"));
+  }
+
+  setVisible(false);
+  toggle.addEventListener("click", () => setVisible(input.type === "password"));
+  input.form.addEventListener("reset", () => setVisible(false));
+});
+
 const loginForm = byId("login-form");
 loginForm?.addEventListener("submit", async event => {
   event.preventDefault();
