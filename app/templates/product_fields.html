@@ -1,0 +1,22 @@
+{% macro product_fields(categories, product=none, require_image=false) %}
+  <label class="form-field">{{ t("Өнім атауы") }}<input name="name" minlength="2" maxlength="100" value="{{ product.name if product else '' }}" required></label>
+  <label class="form-field">{{ t("Фермер / шаруашылық") }}<input name="farm" minlength="2" maxlength="100" value="{{ product.farm if product else '' }}" required></label>
+  <label class="form-field">{{ t("Санат") }}
+    <select name="category_id" required>
+      <option value="">{{ t("Санат таңдаңыз") }}</option>
+      {% for category in categories %}<option value="{{ category.id }}" {% if product and category.id == product.category_id %}selected{% endif %}>{{ ct(category.name) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="form-field">{{ t("Бағасы, ₸") }}<input name="price" type="number" min="1" max="1000000" value="{{ product.price if product else '' }}" required></label>
+  <label class="form-field">{{ t("Өлшем бірлігі") }}<input name="unit" maxlength="20" value="{{ product.unit if product else '' }}" placeholder="1 кг" required></label>
+  <label class="form-field">{{ t("Сурет") }}
+    <span class="file-picker">
+      <input class="visually-hidden" name="image" type="file" accept="image/jpeg,image/png,image/webp" {% if require_image %}required{% endif %}>
+      <span class="file-picker-action" aria-hidden="true">{{ t("Файл таңдау") }}</span>
+      <span class="file-picker-name" data-empty="{{ t('Файл таңдалмаған') }}">{{ t("Файл таңдалмаған") }}</span>
+    </span>
+    <small class="field-hint">{{ t("JPEG, PNG немесе WebP. Ең көбі 5 МБ.") }}{% if product %} {{ t("Бос қалдырсаңыз, қазіргі сурет сақталады.") }}{% endif %}</small>
+  </label>
+  {% if product %}<img class="submission-image editor-description" src="{{ product.image|image_url }}" alt="{{ t("{name} суреті", name=ct(product.name)) }}" width="96" height="74" loading="lazy">{% endif %}
+  <label class="form-field editor-description">{{ t("Сипаттама") }}<textarea name="description" minlength="10" maxlength="1000" rows="3" required>{{ product.description if product else '' }}</textarea></label>
+{% endmacro %}

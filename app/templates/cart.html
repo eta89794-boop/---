@@ -1,0 +1,53 @@
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="drawer">
+      <header class="dialog-header">
+        <h2 id="cart-title" tabindex="-1">{{ t("Себет") }}</h2>
+        <button class="icon-button" type="button" data-close aria-label="{{ t("Жабу") }}"><i class="icon icon-close" aria-hidden="true"></i></button>
+      </header>
+
+      <section class="drawer-content" id="cart-view">
+        <p class="form-error" id="cart-error" role="alert" hidden></p>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="drawer-empty" id="empty-cart" hidden>
+          <span class="benefit-icon"><i class="icon icon-bag" aria-hidden="true"></i></span>
+          <h3>{{ t("Себетіңіз бос") }}</h3>
+          <p id="empty-cart-message">{{ t("Каталогтан өзіңізге ұнаған өнімді таңдаңыз.") }}</p>
+          <button class="button button-primary" type="button" data-continue>{{ t("Өнімдерді көру") }}</button>
+        </div>
+        <div class="cart-summary" id="cart-summary">
+          <div class="total"><span>{{ t("Өнімдердің сомасы") }}</span><strong id="cart-total"></strong></div>
+          <p>{{ t("Жеткізу ақысы тапсырысты рәсімдеу кезінде есептеледі.") }}</p>
+          <button class="button button-primary full-width" id="start-checkout" type="button">{{ t("Тапсырысты рәсімдеу") }}</button>
+        </div>
+      </section>
+
+      <form class="drawer-content checkout-form" id="checkout-form" method="post" action="/api/orders" hidden>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="text-button back-link" type="button" id="back-to-cart">{{ t("Себетке оралу") }}</button>
+        <p class="demo-note">{{ t("Бұл сынақ тапсырысы. Форманы ойдан шығарылған деректермен толтыра аласыз.") }}</p>
+        <fieldset>
+          <legend>{{ t("Алу тәсілі") }}</legend>
+          <label class="radio-option"><input type="radio" name="method" value="delivery" checked><span>{{ t("Курьермен жеткізу") }}</span><strong id="delivery-option-price"></strong></label>
+          <label class="radio-option"><input type="radio" name="method" value="pickup"><span>{{ t("Өзім алып кетемін") }}</span><strong>{{ t("Тегін") }}</strong></label>
+        </fieldset>
+        <label class="form-field">{{ t("Атыңыз") }}<input type="text" name="customer" autocomplete="off" maxlength="80" required placeholder="Айдана" value="{{ user.display_name if user else '' }}"></label>
+        <label class="form-field">{{ t("Телефон") }}<input type="tel" name="phone" inputmode="tel" autocomplete="off" maxlength="24" required placeholder="+7 700 000 00 00"></label>
+        <label class="form-field" id="address-field">{{ t("Алматыдағы мекенжай") }}<input type="text" name="address" autocomplete="off" maxlength="160" required placeholder="{{ t("Көше, үй нөмірі") }}"></label>
+        <dl class="order-totals">
+          <div><dt>{{ t("Өнімдер") }}</dt><dd id="checkout-subtotal"></dd></div>
+          <div><dt>{{ t("Жеткізу ақысы") }}</dt><dd id="checkout-delivery"></dd></div>
+          <div class="total"><dt>{{ t("Жалпы сома") }}</dt><dd id="checkout-total"></dd></div>
+        </dl>
+        <button class="button button-primary full-width" type="submit">{{ t("Тапсырысты растау") }}</button>
+      </form>
+
+      <section class="drawer-content drawer-empty" id="success-view" hidden>
+        <span class="benefit-icon"><i class="icon icon-check" aria-hidden="true"></i></span>
+        <h3>{{ t("Сынақ тапсырысы рәсімделді") }}</h3>
+        <p id="order-confirmation"></p>
+        <button class="button button-primary" type="button" data-continue>{{ t("Каталогқа оралу") }}</button>
+        <a class="text-button" href="/account#orders">{{ t("Тапсырыстарымды көру") }}</a>
+      </section>
+
+    </div>
+  </dialog>

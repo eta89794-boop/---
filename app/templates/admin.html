@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "product_fields.html" import product_fields with context %}
+{% block title %}{{ t("Каталогты басқару") }} — Дала Дәмі{% endblock %}
+{% macro category_form(category=none) %}
+  <form class="panel-form" data-admin-form data-kind="categories" data-id="{{ category.id if category else '' }}">
+    <label class="form-field">{{ t("Санат атауы") }}<input name="name" minlength="2" maxlength="70" value="{{ category.name if category else '' }}" required></label>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">{{ t("Сақтау") if category else t("Санат қосу") }}</button>
+      {% if category %}<button class="button button-outline destructive" type="button" data-delete>{{ t("Жою") }}</button>{% endif %}
+    </div>
+    <p class="form-error" role="alert" hidden></p>
+  </form>
+{% endmacro %}
+{% macro product_form(product=none) %}
+  <form class="panel-form product-editor" method="post" enctype="multipart/form-data" data-admin-form data-kind="products" data-id="{{ product.id if product else '' }}">
+    {{ product_fields(categories, product) }}
+    <div class="form-actions editor-description">
+      <button class="button button-primary" type="submit">{{ t("Сақтау") if product else t("Өнім қосу") }}</button>
+      {% if product %}<button class="button button-outline destructive" type="button" data-delete>{{ t("Жою") }}</button>{% endif %}
+    </div>
+    <p class="form-error editor-description" role="alert" hidden></p>
+  </form>
+{% endmacro %}
+{% block content %}
+  <section class="standalone admin">
+    <a class="text-button back-link" href="/account">{{ t("Жеке кабинетке оралу") }}</a>
+    <h1 class="section-title">{{ t("Каталогты басқару") }}</h1>
+    <p id="admin-status" class="action-status" role="status" hidden></p>
+    <section id="manage-submissions" aria-labelledby="manage-submissions-title">
+      <h2 id="manage-submissions-title">{{ t("Сатушылардың өтінімдері ({count})", count=submissions|length) }}</h2>
+      {% for submission in submissions %}
+        <article class="panel-form submission-card">
+          <img class="submission-image" src="{{ submission.image|image_url }}" alt="{{ submission.name }}" width="96" height="74">
+          <div>
+            <h3>{{ submission.name }}</h3>
+            <p>{{ submission.seller.display_name }} (@{{ submission.seller.username }}) · {{ submission.farm }}</p>
+            <p>{{ ct(submission.category.name) if submission.category else t("Санат жойылған") }} · {{ submission.price|money }} / {{ submission.unit }}</p>
+            <p>{{ submission.description }}</p>
+          </div>
+          <form class="form-actions submission-actions" data-moderation-form data-id="{{ submission.id }}">
+            <button class="button button-primary" type="submit" value="approved" {% if not submission.category %}disabled{% endif %}>{{ t("Мақұлдау және жариялау") }}</button>
+            <button class="button button-outline destructive" type="submit" value="rejected">{{ t("Қабылдамау") }}</button>
+            <p class="form-error" role="alert" hidden></p>
+          </form>
+        </article>
+      {% else %}
+        <p class="field-hint">{{ t("Тексеруді күтіп тұрған өнім жоқ.") }}</p>
+      {% endfor %}
+    </section>
+    <section id="manage-categories" aria-labelledby="manage-categories-title">
+      <h2 id="manage-categories-title">{{ t("Санаттар") }}</h2>
+      {{ category_form() }}
+      {% for category in categories %}
+        <details class="admin-item">
+          <summary>{{ ct(category.name) }}</summary>
+          {{ category_form(category) }}
+        </details>
+      {% endfor %}
+    </section>
+    <section id="manage-products" aria-labelledby="manage-products-title">
+      <h2 id="manage-products-title">{{ t("Өнімдер") }}</h2>
+      {{ product_form() }}
+      {% for product in products %}
+        <details class="admin-item">
+          <summary>{{ ct(product.name) }} · {{ product.price|money }}</summary>
+          {{ product_form(product) }}
+        </details>
+      {% endfor %}
+    </section>
+  </section>
+{% endblock %}

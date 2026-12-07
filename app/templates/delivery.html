@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Жеткізу") }} — Дала Дәмі{% endblock %}
+{% block content %}
+    <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+      <img src="/static/assets/farm.jpg" alt="{{ t("Тау бөктеріндегі көкөніс алқабы") }}" width="900" height="461">
+      <div class="delivery-copy">
+        <h1 class="section-title" id="delivery-title">{{ t("Жеткізу және") }}<br>{{ t("алып кету") }}</h1>
+        <p>{{ t("Өнімді Алматы қаласындағы мекенжайға жеткізуді немесе өзіңіз алып кетуді таңдаңыз.") }}</p>
+        <dl class="delivery-rates">
+          <div><dt>{{ t("Курьермен жеткізу") }}</dt><dd>{{ delivery_charge|money }}</dd></div>
+          <div><dt>{{ t("{amount}-ден бастап жеткізу", amount=free_delivery_minimum|money) }}</dt><dd>{{ t("Тегін") }}</dd></div>
+          <div><dt>{{ t("Өзіңіз алып кету") }}</dt><dd>{{ t("Тегін") }}</dd></div>
+        </dl>
+      </div>
+    </section>
+{% endblock %}

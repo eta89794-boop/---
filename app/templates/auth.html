@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Тіркелу") if is_register else t("Кіру") }} — Дала Дәмі{% endblock %}
+{% block content %}
+  <section class="auth-card" aria-labelledby="auth-title">
+    <div class="brand auth-brand">
+      <img src="/static/assets/brand.png" width="42" height="42" alt="">
+      <span>Дала Дәмі<span class="brand-period">.</span></span>
+    </div>
+    {% include "language_switch.html" %}
+    <nav class="auth-switch" aria-label="{{ t("Кіру және тіркелу") }}">
+      <a href="/login{{ next_query }}"{% if not is_register %} aria-current="page"{% endif %}>{{ t("Кіру") }}</a>
+      <a href="/register{{ next_query }}"{% if is_register %} aria-current="page"{% endif %}>{{ t("Тіркелу") }}</a>
+    </nav>
+    <h1 id="auth-title">{{ t("Тіркелу") if is_register else t("Жүйеге кіру") }}</h1>
+
+    {% if is_register %}
+      <form class="auth-form" id="register-form" method="post" action="/api/auth/register">
+        <label class="form-field">{{ t("Атыңыз") }}
+          <input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="80" required>
+        </label>
+        <label class="form-field">{{ t("Логин") }}
+          <input name="username" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[a-zA-Z0-9_.\-]{3,32}" aria-describedby="login-format" required>
+        </label>
+        <p class="field-hint" id="login-format">{{ t("Латын әріптері, сандар, нүкте, дефис және төменгі сызық.") }}</p>
+        <label class="form-field">{{ t("Құпиясөз") }}
+          <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="password-format" required>
+        </label>
+        <p class="field-hint" id="password-format">{{ t("Кемінде 8 таңба.") }}</p>
+        <label class="form-field">{{ t("Тіркелгі түрі") }}
+          <select name="role">
+            <option value="buyer">{{ t("Сатып алушы") }}</option>
+            <option value="seller">{{ t("Сатушы") }}</option>
+          </select>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button button-primary" type="submit">{{ t("Тіркелу") }}</button>
+      </form>
+    {% else %}
+      <form class="auth-form" id="login-form" method="post" action="/api/auth/token">
+        <label class="form-field">{{ t("Логин") }}
+          <input name="username" type="text" autocomplete="username" required maxlength="32">
+        </label>
+        <label class="form-field">{{ t("Құпиясөз") }}
+          <input name="password" type="password" autocomplete="current-password" required maxlength="72">
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button button-primary" type="submit">{{ t("Кіру") }}</button>
+      </form>
+    {% endif %}
+    <noscript><p class="field-hint">{{ t("Кіру және тіркелу үшін браузерде JavaScript қосулы болуы керек.") }}</p></noscript>
+  </section>
+{% endblock %}

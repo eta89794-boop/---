@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ ct(product.name) }} — Дала Дәмі{% endblock %}
+{% block content %}
+  <section class="standalone">
+    <a class="text-button back-link" href="/products">{{ t("Каталогқа оралу") }}</a>
+    <article class="product-page">
+      <img src="{{ product.image|image_url }}" alt="{{ ct(product.name) }}" width="500" height="500">
+      <div>
+        <p class="product-farm">{{ ct(product.category.name) }} · {{ ct(product.farm) }}</p>
+        <h1 class="section-title">{{ ct(product.name) }}</h1>
+        <p class="product-description">{{ ct(product.description) }}</p>
+        <p class="product-price"><strong>{{ product.price|money }}</strong><span>/ {{ ct(product.unit) }}</span></p>
+        <button class="button button-primary" type="button" data-add="{{ product.id }}"><i class="icon icon-bag" aria-hidden="true"></i> {{ t("Себетке қосу") }}</button>
+      </div>
+    </article>
+  </section>
+{% endblock %}

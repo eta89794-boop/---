@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ get_language(request) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ t("Дала Дәмі — жергілікті фермерлердің өнімдерін таңдап, тапсырыс беруге арналған қазақша дүкен.") }}">
+  <meta name="theme-color" content="#203923">
+  <title>{% block title %}{{ t("Дала Дәмі — фермерлік өнімдер") }}{% endblock %}</title>
+  <link rel="icon" href="/static/assets/brand.png" type="image/png">
+  <link rel="stylesheet" href="{{ static_asset('styles.css') }}">
+  <script type="application/json" id="site-messages">{{ client_messages(request)|tojson }}</script>
+  <script src="{{ static_asset('app.js') }}" defer></script>
+</head>
+<body{% if not user %} class="auth-page"{% endif %}>
+  <a class="skip-link" href="#main">{{ t("Негізгі мазмұнға өту") }}</a>
+  {% if user %}
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="{{ t("Дала Дәмі, басты бет") }}">
+        <img src="/static/assets/brand.png" width="38" height="38" alt="">
+        <span>Дала Дәмі<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="{{ t("Негізгі мәзір") }}">
+        {% set path = request.url.path %}
+        {% for href, label in (('/', t("Басты бет")), ('/products', t("Өнімдер")), ('/delivery', t("Жеткізу")), ('/account', t("Жеке кабинет")), ('/settings', t("Баптаулар"))) %}
+          <a href="{{ href }}"{% if href == path %} aria-current="page"{% elif href == '/products' and path.startswith('/products/') %} aria-current="location"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="header-actions">
+        {% include "language_switch.html" %}
+        <button class="icon-button header-search" id="open-search" type="button" aria-label="{{ t("Өнім іздеу") }}"><i class="icon icon-search" aria-hidden="true"></i></button>
+        <button class="cart-button" id="open-cart" type="button" aria-haspopup="dialog" aria-label="{{ t('Себет, өнім саны {count}', count=cart_count) }}">
+          <i class="icon icon-bag" aria-hidden="true"></i>
+          <span class="cart-label">{{ t("Себет") }}</span>
+          <span class="cart-count" id="cart-count">{{ cart_count }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="{{ 'container' if user else 'auth-shell' }}" id="main">{% block content %}{% endblock %}</main>
+
+  {% if user %}{% include "cart.html" %}{% endif %}
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

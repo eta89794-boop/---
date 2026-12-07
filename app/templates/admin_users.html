@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Қолданушылар тізімі") }} — Дала Дәмі{% endblock %}
+{% block content %}
+  <section class="standalone" aria-labelledby="users-title">
+    <a class="text-button back-link" href="/account">{{ t("Жеке кабинетке оралу") }}</a>
+    <h1 class="section-title" id="users-title">{{ t("Қолданушылар тізімі") }}</h1>
+    <p>{{ t("Барлығы {count} тіркелгі", count=users|length) }}</p>
+    <div class="users-directory">
+      <table class="users-table" aria-labelledby="users-title">
+        <thead>
+          <tr><th scope="col">{{ t("Аты") }}</th><th scope="col">{{ t("Логин") }}</th><th scope="col">{{ t("Рөлі") }}</th></tr>
+        </thead>
+        <tbody>
+          {% for member in users %}
+            <tr>
+              <th scope="row">{{ member.display_name }}</th>
+              <td class="users-login">@{{ member.username }}</td>
+              <td><span class="users-role">{{ t(role_labels.get(member.role, member.role)) }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Жеке кабинет") }} — Дала Дәмі{% endblock %}
+{% block content %}
+  <div class="account-dashboard">
+    <section class="account-banner" aria-labelledby="profile-name">
+      <div class="account-identity">
+        <span class="account-avatar" aria-hidden="true">{{ initials }}</span>
+        <div class="account-person">
+          <p class="account-kicker">{{ t("Жеке кабинет") }}</p>
+          <h1 id="profile-name">{{ user.display_name }}</h1>
+          <p class="account-handle">@{{ user.username }} <span>{{ t(role_labels[user.role]) }}</span></p>
+        </div>
+      </div>
+      <a class="button button-accent" href="/settings">{{ t("Профильді баптау") }}</a>
+    </section>
+
+    <dl class="account-stats" aria-label="{{ t("Тапсырыстар қорытындысы") }}">
+      <div>
+        <dt><span class="benefit-icon"><i class="icon icon-list" aria-hidden="true"></i></span>{{ t("Тапсырыстар саны") }}</dt>
+        <dd>{{ orders|length }}</dd>
+      </div>
+      <div>
+        <dt><span class="benefit-icon"><i class="icon icon-bag" aria-hidden="true"></i></span>{{ t("Тапсырыстар сомасы") }}</dt>
+        <dd>{{ order_total|money }}</dd>
+      </div>
+      <div>
+        <dt><span class="benefit-icon"><i class="icon icon-check" aria-hidden="true"></i></span>{{ t("Соңғы тапсырыс") }}</dt>
+        <dd>{% if orders %}{{ orders[0].created_at|local_datetime('%d.%m.%Y') }}{% else %}{{ t("Әлі жоқ") }}{% endif %}</dd>
+      </div>
+    </dl>
+
+    <div class="account-content">
+      <section class="account-panel" id="orders" aria-labelledby="order-history-title">
+        <div class="account-section-heading">
+          <h2 id="order-history-title">{{ t("Тапсырыстарым") }}</h2>
+          {% if orders %}<button class="text-button destructive" id="clear-orders" type="button">{{ t("Тарихты тазалау") }}</button>{% endif %}
+        </div>
+        {% if orders %}
+          <div class="order-list">
+            {% for order in orders %}
+              <details class="order-record"{% if loop.first %} open{% endif %}>
+                <summary class="order-summary">
+                  <span class="order-heading">
+                    <strong>{{ t("Тапсырыс №{id}", id=order.id) }}</strong>
+                    <time datetime="{{ order.created_at.isoformat() }}Z">{{ order.created_at|local_datetime }}</time>
+                  </span>
+                  <span class="order-amount">
+                    <strong>{{ order.total|money }}</strong>
+                    <i class="icon icon-chevron" aria-hidden="true"></i>
+                  </span>
+                </summary>
+                <div class="order-detail">
+                  <ul class="order-products">
+                    {% for item in order.items %}
+                      <li><span>{{ ct(item.name) }} <small>× {{ item.quantity }}</small></span><strong>{{ (item.price * item.quantity)|money }}</strong></li>
+                    {% endfor %}
+                  </ul>
+                  <div class="order-method">
+                    <i class="icon icon-{{ 'truck' if order.method == 'delivery' else 'pin' }}" aria-hidden="true"></i>
+                    <span>{{ t("Курьермен жеткізу") if order.method == 'delivery' else t("Өзім алып кетемін") }}</span>
+                    <strong>{{ order.delivery_fee|money if order.delivery_fee else t("Тегін") }}</strong>
+                  </div>
+                </div>
+              </details>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="account-empty">
+            <span class="benefit-icon"><i class="icon icon-bag" aria-hidden="true"></i></span>
+            <h3>{{ t("Тапсырыс әлі жоқ") }}</h3>
+            <p>{{ t("Тапсырыс рәсімдеген соң оның сомасы мен құрамын осы жерден көресіз.") }}</p>
+            <a class="button button-primary" href="/products">{{ t("Өнімдерді көру") }}</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <aside class="account-panel account-shortcuts" aria-labelledby="account-shortcuts-title">
+        <h2 id="account-shortcuts-title">{{ t("Жылдам өту") }}</h2>
+        <a href="/products?favorites_only=true"><i class="icon icon-heart" aria-hidden="true"></i> {{ t("Таңдаулылар") }}</a>
+        <a href="/delivery"><i class="icon icon-truck" aria-hidden="true"></i> {{ t("Жеткізу шарттары") }}</a>
+        {% if user.role == 'admin' %}
+          <a href="/admin"><i class="icon icon-list" aria-hidden="true"></i> {{ t("Каталогты басқару") }}</a>
+          <a href="/admin/users"><i class="icon icon-list" aria-hidden="true"></i> {{ t("Қолданушылар тізімі") }}</a>
+        {% elif user.role == 'seller' %}
+          <a href="/seller"><i class="icon icon-list" aria-hidden="true"></i> {{ t("Менің өнімдерім") }}</a>
+        {% endif %}
+        <button class="text-button account-logout" type="button" id="logout">{{ t("Шығу") }}</button>
+      </aside>
+    </div>
+    {% include "help.html" %}
+  </div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Дала Дәмі{% endblock %}
+{% block content %}
+  <section class="standalone">
+    <h1 class="section-title">{{ t(message or "Өнім табылмады") }}</h1>
+    <a class="button button-primary" href="/products">{{ t("Каталогқа оралу") }}</a>
+  </section>
+{% endblock %}

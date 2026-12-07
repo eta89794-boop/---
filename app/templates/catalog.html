@@ -1,0 +1,41 @@
+<p class="catalog-count" role="status">{{ t("Өнім саны — {count}", count=catalog.total) }}</p>
+{% if catalog.items %}
+  <div class="product-grid">
+    {% for product in catalog.items %}
+      <article class="product-card">
+        <div class="product-media">
+          <a class="product-image-button" href="/products/{{ product.id }}" aria-label="{{ t("{name} туралы толығырақ", name=ct(product.name)) }}">
+            <img src="{{ product.image|image_url }}" alt="" width="500" height="500" loading="lazy">
+          </a>
+          <button class="icon-button favorite" type="button" data-favorite="{{ product.id }}" aria-label="{{ t("{name} — таңдаулы өнім", name=ct(product.name)) }}" aria-pressed="false"><i class="icon icon-heart" aria-hidden="true"></i></button>
+        </div>
+        <div class="product-content">
+          <p class="product-farm">{{ ct(product.farm) }}</p>
+          <h3 class="product-title"><a href="/products/{{ product.id }}">{{ ct(product.name) }}</a></h3>
+          <div class="product-bottom">
+            <p class="product-price"><strong>{{ product.price|money }}</strong><span>/ {{ ct(product.unit) }}</span></p>
+            <button class="add-product" type="button" data-add="{{ product.id }}" aria-label="{{ t("{name} — себетке қосу", name=ct(product.name)) }}" title="{{ t("Себетке қосу") }}"><i class="icon icon-plus" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if catalog.pages > 1 %}
+    <nav class="pagination" aria-label="{{ t("Каталог беттері") }}">
+      {% if catalog.page > 1 %}
+        <a class="button button-outline" data-page="{{ catalog.page - 1 }}" href="{{ request.url.replace(path='/products').include_query_params(page=catalog.page - 1) }}">{{ t("Алдыңғы бет") }}</a>
+      {% endif %}
+      <span>{{ catalog.page }} / {{ catalog.pages }}</span>
+      {% if catalog.page < catalog.pages %}
+        <a class="button button-outline" data-page="{{ catalog.page + 1 }}" href="{{ request.url.replace(path='/products').include_query_params(page=catalog.page + 1) }}">{{ t("Келесі бет") }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty-catalog">
+    <i class="icon icon-search" aria-hidden="true"></i>
+    <h3>{{ t("Өнім табылмады") }}</h3>
+    <p>{% if query.favorites_only %}{{ t("Жүрек белгісімен сақталған өнімдер осы жерден табылады.") }}{% else %}{{ t("Іздеу сөзін немесе сүзгілерді өзгертіп көріңіз.") }}{% endif %}</p>
+    <button class="button button-outline" type="button" id="reset-filters">{{ t("Барлық өнімді көру") }}</button>
+  </div>
+{% endif %}

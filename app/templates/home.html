@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="hero-label"><i class="icon icon-sprout" aria-hidden="true"></i> {{ t("Жергілікті фермерлерден") }}</p>
+        <h1 id="hero-title">{{ t("Даладан") }}<br><em>{{ t("дастарқанға.") }}</em></h1>
+        <p class="hero-description">{{ t("Жаңа піскен көкөніс, ауылдың сүті және балғын нан. Өңіріміздің фермерлерінен өзіңізге керегін таңдаңыз.") }}</p>
+        <a class="button button-accent" href="/products">{{ t("Өнімдерді көру") }}</a>
+      </div>
+      <img class="hero-photo" src="/static/assets/harvest.jpg" alt="{{ t("Ағаш жәшікке салынған жаңа піскен қызанақ, сәбіз және басқа көкөністер") }}" width="1140" height="760" fetchpriority="high">
+    </section>
+
+    <section class="benefits" aria-label="{{ t("Дүкен мүмкіндіктері") }}">
+      <div class="benefit">
+        <span class="benefit-icon"><i class="icon icon-sprout" aria-hidden="true"></i></span>
+        <div><h2>{{ t("Маусымдық өнім") }}</h2><p>{{ t("Өңіріміздің жемісі мен көкөнісі") }}</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><i class="icon icon-pin" aria-hidden="true"></i></span>
+        <div><h2>{{ t("Жергілікті өндірушілер") }}</h2><p>{{ t("Алматы облысының шаруашылықтары") }}</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><i class="icon icon-truck" aria-hidden="true"></i></span>
+        <div><h2>{{ t("Үйге жеткізу") }}</h2><p>{{ t("Алматы қаласы бойынша") }}</p></div>
+      </div>
+    </section>
+    {% include "help.html" %}
+{% endblock %}

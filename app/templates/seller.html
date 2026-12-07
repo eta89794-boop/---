@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "product_fields.html" import product_fields with context %}
+{% block title %}{{ t("Менің өнімдерім") }} — Дала Дәмі{% endblock %}
+{% block content %}
+  <section class="standalone admin">
+    <a class="text-button back-link" href="/account">{{ t("Жеке кабинетке оралу") }}</a>
+    <h1 class="section-title">{{ t("Менің өнімдерім") }}</h1>
+    <p id="seller-status" class="action-status" role="status" hidden></p>
+    <p>{{ t("Өнімді толтырып, тексеруге жіберіңіз. Әкімші мақұлдаған өнім каталогта жарияланады.") }}</p>
+    <section aria-labelledby="new-submission-title">
+      <h2 id="new-submission-title">{{ t("Өнім ұсыну") }}</h2>
+      <details class="seller-category">
+        <summary>{{ t("Жаңа санат қосу") }}</summary>
+        <form class="panel-form" id="seller-category-form" method="post">
+          <label class="form-field">{{ t("Санат атауы") }}
+            <input name="name" minlength="2" maxlength="70" required>
+          </label>
+          <button class="button button-primary" type="submit">{{ t("Санат қосу") }}</button>
+          <p class="form-error" role="alert" hidden></p>
+          <p class="action-status" role="status" hidden></p>
+        </form>
+      </details>
+      <form class="panel-form product-editor" method="post" enctype="multipart/form-data" id="seller-form">
+        {{ product_fields(categories, require_image=true) }}
+        <button class="button button-primary editor-description" type="submit">{{ t("Тексеруге жіберу") }}</button>
+        <p class="form-error editor-description" role="alert" hidden></p>
+      </form>
+    </section>
+    <section id="my-submissions" aria-labelledby="my-submissions-title">
+      <h2 id="my-submissions-title">{{ t("Менің өтінімдерім") }}</h2>
+      {% set states = {'pending': t("Тексерілуде"), 'approved': t("Мақұлданды"), 'rejected': t("Қабылданбады"), 'withdrawn': t("Кері қайтарылды")} %}
+      {% for submission in submissions %}
+        <article class="panel-form submission-card">
+          <img class="submission-image" src="{{ submission.image|image_url }}" alt="{{ submission.name }}" width="96" height="74" loading="lazy">
+          <div>
+            <h3>{{ submission.name }}</h3>
+            <p>{{ submission.price|money }} / {{ submission.unit }}</p>
+            <p class="submission-state" data-state="{{ submission.effective_status }}">{{ states[submission.effective_status] }}</p>
+          </div>
+          {% if submission.effective_status == 'pending' %}
+            <form class="form-actions submission-actions" method="post" data-withdraw-form data-id="{{ submission.id }}">
+              <button class="button button-outline destructive" type="submit">{{ t("Өтінімді кері қайтару") }}</button>
+              <p class="form-error" role="alert" hidden></p>
+            </form>
+          {% endif %}
+        </article>
+      {% else %}
+        <p class="field-hint">{{ t("Әлі өтінім жіберген жоқсыз.") }}</p>
+      {% endfor %}
+    </section>
+  </section>
+{% endblock %}

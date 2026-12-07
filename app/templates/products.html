@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Өнімдер") }} — Дала Дәмі{% endblock %}
+{% block content %}
+    <section class="catalog" id="products" aria-labelledby="catalog-title">
+      <form id="catalog-form" action="/products" method="get">
+        <div class="catalog-heading">
+          <div>
+            <h1 class="section-title" id="catalog-title">{{ t("Фермерлік өнімдер") }}</h1>
+            <p>{{ t("Дастарқаныңызға бүгін не қоясыз?") }}</p>
+          </div>
+          <label class="search-field" for="product-search">
+            <i class="icon icon-search" aria-hidden="true"></i>
+            <span class="visually-hidden">{{ t("Өнім атауын іздеу") }}</span>
+            <input id="product-search" name="q" type="search" placeholder="{{ t("Өнімді іздеу…") }}" value="{{ query.q }}" maxlength="100" autocomplete="off">
+          </label>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="filters" aria-label="{{ t("Өнім санаттары") }}">
+            <label class="filter"><input type="radio" name="category_id" value="" {% if not query.category_id %}checked{% endif %}><span>{{ t("Барлығы") }}</span></label>
+            {% for category in categories %}
+              <label class="filter"><input type="radio" name="category_id" value="{{ category.id }}" {% if query.category_id == category.id %}checked{% endif %}><span>{{ ct(category.name) }}</span></label>
+            {% endfor %}
+            <button class="filter" id="favorite-filter" type="button" aria-pressed="{{ 'true' if query.favorites_only else 'false' }}"><i class="icon icon-heart" aria-hidden="true"></i> {{ t("Таңдаулылар") }}</button>
+          </div>
+        </div>
+        <div class="catalog-options">
+          <div class="number-filter" role="group" aria-label="{{ t("Баға аралығы") }}">
+            <span>{{ t("Бағасы, ₸") }}</span>
+            <input name="min_price" type="number" min="0" max="1000000" placeholder="{{ t("Бастап") }}" aria-label="{{ t("Ең төменгі баға") }}" value="{{ query.min_price if query.min_price is not none else '' }}">
+            <input name="max_price" type="number" min="0" max="1000000" placeholder="{{ t("Дейін") }}" aria-label="{{ t("Ең жоғарғы баға") }}" value="{{ query.max_price if query.max_price is not none else '' }}">
+          </div>
+          <label class="sort-field">
+            <span class="visually-hidden">{{ t("Өнімдерді сұрыптау") }}</span>
+            <select name="sort">
+              {% for value, name in (('featured', t("Әдепкі рет")), ('price-low', t("Бағасы өсу ретімен")), ('price-high', t("Бағасы кему ретімен"))) %}
+                <option value="{{ value }}" {% if value == query.sort %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+            <i class="icon icon-chevron" aria-hidden="true"></i>
+          </label>
+          <button class="button button-outline filter-submit" type="submit">{{ t("Қолдану") }}</button>
+        </div>
+      </form>
+      <p class="form-error" id="catalog-error" role="alert" hidden></p>
+      <div id="catalog-results">{% include "catalog.html" %}</div>
+    </section>
+{% endblock %}

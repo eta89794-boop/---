@@ -1,0 +1,5 @@
+<nav class="language-switch" aria-label="{{ t('Сайт тілі') }}">
+  {% for locale in languages %}
+    <a href="{{ language_link(request, locale) }}" lang="{{ locale }}" hreflang="{{ locale }}"{% if get_language(request) == locale %} aria-current="true"{% endif %}>{{ 'ҚАЗ' if locale == 'kk' else 'РУС' }}</a>
+  {% endfor %}
+</nav>
